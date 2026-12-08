@@ -1,0 +1,8 @@
+# 已在 Python 3.12 / macOS 环境验证；Python 最低版本为 3.11。
+pypdf==6.10.0
+openpyxl==3.1.5
+Pillow==12.3.0
+pdfplumber==0.11.9
+# 以下两项用于生成无关合成材料和运行检查。
+python-docx==1.2.0
+reportlab==4.4.9

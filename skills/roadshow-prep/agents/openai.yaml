@@ -1,0 +1,4 @@
+interface:
+  display_name: "路演问答与模拟演练"
+  short_description: "先联网研究，再模拟基金经理围绕核心投资分歧深入交流，避免零碎盘问"
+  default_prompt: "请使用 $roadshow-prep，先研究材料及最新背景，再围绕影响投资判断的核心议题与我交流。把问题讲完整，按重要性追问，不穷尽细节。"

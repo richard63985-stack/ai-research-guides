@@ -1,0 +1,13 @@
+{
+  "scope": "虚构星河公司2025年报告，仅演示格式",
+  "model": "未知",
+  "tokens": "未知",
+  "memory_visibility": "本例为合成材料；执行时填写真实上下文可见性",
+  "limitations": [],
+  "coverage": [{"region_id": "file1:word/document.xml:p1", "status": "facts", "fact_ids": ["F1"], "reason": "收入事实"}],
+  "image_reviews": [],
+  "facts": [{"id": "F1", "text": "虚构星河公司收入120万元", "region_ids": ["file1:word/document.xml:p1"], "original_spans": [{"region_id": "file1:word/document.xml:p1", "quote": "虚构星河公司收入120万元"}], "technical_status": "complete", "conclusion": "支持", "references": [{"location_id": "file2:底稿!B2", "viewed": true}], "reason": "同期间同单位的独立来源支持收入", "calculation": "", "material_issues": ["原组误放上年度材料；实际依据位于底稿!B2，建议归入本期区域"], "suggestion": "修正材料归放"}],
+  "forecast_issues": [],
+  "assumption_reminders": [],
+  "version_differences": []
+}

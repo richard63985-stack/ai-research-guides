@@ -1,0 +1,31 @@
+# 审核材料、运行结果与本机检查不进入公开仓库。
+runs/
+case/
+extraction/
+evaluation/
+local-checks/
+result.json
+manifest.json
+*.docx
+*.pdf
+*.xlsx
+*.xlsm
+*.xls
+*.pptx
+*.ppt
+*.zip
+*.png
+*.jpg
+*.jpeg
+# 本机环境与凭据。
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+local-secrets.json
+.codex/

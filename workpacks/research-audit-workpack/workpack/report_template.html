@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="audit-template-version" content="2.1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'sha256-<!--SCRIPT_HASH-->'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>底稿审核 · <!--TITLE--></title>
+<style>
+:root{--ink:#202b3c;--muted:#68758a;--line:#dfe4eb;--bg:#f3f5f8;--paper:#fff;--accent:#254f86;--soft:#edf2fa;--red:#a6372e;--amber:#885b18;--highlight:#fff0b1;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-size:14px;line-height:1.65}a{color:var(--accent);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{color:inherit}h1,h2,h3,h4,p{margin:0}h2{font-size:16px}h3{font-size:18px}h4{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.03em}img{max-width:100%;height:auto}small{font-size:12px}.muted{color:var(--muted)}[hidden]{display:none!important}
+
+.topbar{min-height:64px;padding:12px 24px;display:flex;align-items:center;gap:20px;background:white;border-bottom:1px solid var(--line)}
+.brand{flex-shrink:0}.brand h1{font-size:23px;letter-spacing:.02em;color:#11264b}.report-identity{min-width:0;flex:1;border-left:1px solid var(--line);padding-left:20px}.report-kind{font-size:11px;color:var(--muted)}.report-title{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scope-button{border:1px solid var(--line);background:white;border-radius:5px;padding:7px 12px;color:var(--accent);white-space:nowrap}
+.modebar{min-height:48px;display:flex;align-items:center;gap:20px;padding:0 24px;background:#f8fafd;border-bottom:1px solid var(--line)}.mode-tabs{display:flex;align-self:stretch;gap:22px;flex-shrink:0}.mode-tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:10px 2px;color:var(--muted);font-size:14px;white-space:nowrap}.mode-tabs button[aria-pressed="true"]{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}.mode-tabs small{font-size:13px;margin-left:7px;font-variant-numeric:tabular-nums}.mode-tabs [data-mode="unfinished"]{color:var(--amber)}.statusbar{margin-left:auto;font-size:11px;color:var(--muted);text-align:right}.coverage-warning{border:0;background:#fff3de;color:#785318;border-radius:4px;padding:5px 9px;font-size:11px}.mobile-switch{display:none}.workspace{display:grid;grid-template-columns:minmax(235px,19fr) minmax(340px,31fr) minmax(420px,50fr);width:100%;margin:auto}
+.review-pane,.detail-pane{min-width:0;background:white;border-right:1px solid var(--line)}.review-heading{padding:16px 18px 9px;display:flex;justify-content:space-between;align-items:center}.review-heading span{font-size:11px;color:var(--muted)}.review-controls{padding:14px 16px 0}.search{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:#f8fafc;color:var(--ink);font-size:13px}.issue-list{padding:8px 14px 10px}.issue-group{margin-bottom:8px}.group-toggle{display:flex;flex-direction:column;align-items:stretch;gap:1px;width:100%;padding:9px 12px;border:0;border-left:3px solid #cbd3df;border-radius:4px;background:#f3f5f8;text-align:left;font-size:14px;font-weight:600}.group-toggle>span:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.group-toggle small{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}.group-hint{font-size:10px;color:var(--muted);font-weight:400}.group-toggle[aria-expanded="true"]{border-color:var(--accent);background:#edf2fa;color:var(--accent)}[data-group="missing"] .group-toggle{color:var(--red)}[data-group="missing"] .group-toggle[aria-expanded="true"]{border-color:var(--red);background:#fff1ee}.group-items{margin-top:4px}.review-item{display:block;padding:12px 12px;border-left:3px solid transparent;border-bottom:1px solid #edf0f5;text-decoration:none;color:inherit;border-radius:3px;transition:background .15s}.review-item:hover{background:#f6f8fc}.review-item.is-selected{background:#eaf1fc;border-left-color:var(--accent)}.item-copy strong{display:block;font-size:13px;font-weight:500;line-height:1.7;overflow-wrap:anywhere}.item-location{display:block;font-size:11px;color:var(--muted);margin-top:5px}.list-note{font-size:10px;color:var(--muted);padding:8px 18px 12px}.empty-state,.group-empty{padding:25px 16px;color:var(--muted);font-size:13px;text-align:center}
+.pane-heading{min-height:56px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border-bottom:1px solid #edf0f5}.pane-heading h2{font-size:16px;white-space:nowrap}.entry-navigation{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}.entry-navigation button{background:white;border:1px solid var(--line);border-radius:4px;padding:5px 8px;font-size:11px;white-space:nowrap}.entry-navigation span{font-variant-numeric:tabular-nums;white-space:nowrap}.details-scroll{padding:18px 22px 35px}.detail-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.detail-heading .muted{font-size:11px}.badge{font-size:12px;color:var(--accent);font-weight:600}.badge.error{color:var(--red)}.badge.notice{color:var(--amber)}.detail-title{font-size:22px;line-height:1.55;font-weight:600;color:#142440;overflow-wrap:anywhere;letter-spacing:-.01em;margin-bottom:17px}.detail-section{margin:20px 0}.detail-section h4,.action-note h4{font-size:14px;font-weight:600;color:#243754}.detail-section p,.action-note p,.audit-basis p{font-size:14px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px}.detail-card blockquote{margin:9px 0 0;padding:13px 15px;border-radius:5px;background:#f2f5f9;color:#405574;font-size:14px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}.action-note{padding:13px 15px;border:1px solid #dbe5f3;border-radius:5px;background:#f4f7fc;margin:15px 0 23px}.action-note.missing-note{border-color:#efcec9;background:#fff4f2;color:#963b32}.action-note p{margin-top:0}.action-note h4+p{margin-top:7px}.locate-button{display:inline-block;background:white;border:1px solid var(--accent);color:var(--accent);padding:8px 15px;border-radius:5px;font-size:13px;margin-top:2px}.precision-note{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}.evidence-link{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:12px 14px;font-size:13px;margin-top:9px}.evidence-link:hover{background:#f5f8fc;border-color:#bccbe0}.evidence-link small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere;margin:5px 0}.evidence-link>span:last-child{font-size:11px;color:var(--accent)}.audit-basis{border-top:1px solid var(--line);margin-top:23px;padding-top:16px}.audit-basis summary{font-size:12px;color:var(--accent);cursor:pointer}.audit-basis h4{margin-top:15px}
+.document-pane{min-width:0;padding:0 20px 20px;background:#f3f5f8}.document-heading{padding:14px 0 6px;font-size:16px}.document-toolbar{min-height:42px;display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}.segmented{display:flex;gap:2px;background:#e8edf4;border-radius:5px;padding:3px}.segmented button{border:0;background:none;border-radius:3px;padding:5px 11px;color:var(--muted);font-size:11px}.segmented button[aria-pressed="true"]{background:white;color:var(--accent)}.source-links{display:flex;gap:6px;font-size:10px;margin-left:auto}.document-scroll{padding-bottom:20px}.selection-bar{display:flex;align-items:center;gap:9px;padding:7px 10px;background:#e8f0fb;border-radius:4px;margin-bottom:10px;font-size:11px;color:#3c557c}.selection-bar p{flex:1;min-width:0}.target-controls{display:flex;align-items:center;gap:6px;white-space:nowrap}.target-controls button{width:23px;height:23px;padding:0;border:1px solid #c6d3e6;background:white;border-radius:3px}.pdf-page figcaption{font-size:10px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.footer{padding:5px 24px;font-size:10px;color:#79869b;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+.paper{background:var(--paper);box-shadow:0 2px 7px #243d6610;min-height:620px;padding:40px 46px;border:1px solid #e1e6ef;border-radius:2px}.paper-header{border-bottom:1px solid var(--line);padding-bottom:21px;margin-bottom:28px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.paper-header h2{font-size:22px;font-weight:600;letter-spacing:.035em}.paper-header p{font-size:11px;color:var(--muted)}.source-block{position:relative;margin:0 0 17px;padding:5px 9px 5px 30px;border-left:2px solid transparent;border-radius:2px;scroll-margin-block:80px}.source-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.95}.paragraph-label{position:absolute;left:-28px;top:10px;width:50px;font-size:10px;color:#939eaf;white-space:nowrap}.source-block.is-current{background:#fcfaf0;border-left-color:var(--amber)}.source-block.is-region-only{background:#f0f4fa;border-left-color:var(--accent)}mark.selected-quote{background:var(--highlight);color:inherit;border-bottom:2px solid var(--red);padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}.empty-source{height:1px;margin:0;padding:0;overflow:hidden}.table-scroll{overflow-x:auto;margin:28px 0}.source-table{border-collapse:collapse;width:100%;font-size:12px}.source-table caption{text-align:left;font-size:12px;color:var(--muted);padding-bottom:10px}.source-table td{border-bottom:1px solid var(--line);padding:8px 9px;vertical-align:top;min-width:66px}.source-table tr:first-child{background:#f4f6f9}.cell-source{padding:2px 0;margin:0;min-width:30px}.cell-source .paragraph-label{display:none}.cell-source .source-text{font-size:12px;line-height:1.7}.pdf-page{margin:0 0 24px}.pdf-page figcaption{color:var(--muted);font-size:12px;margin-bottom:8px}.pdf-page img{display:block;width:100%;border:0}.pdf-sheet{position:relative;background:white;border:1px solid var(--line);box-shadow:0 2px 7px #243d6610;scroll-margin:20px}.pdf-sheet .image-link{display:block;margin:0}.pdf-highlight{position:absolute;background:#ffcf4d55;border-bottom:2px solid #b44336;pointer-events:none;color:transparent;padding:0}.pdf-highlight.region-mark{background:#567daf22;border:1px solid #597cac}.pdf-zoom{display:flex;gap:2px;align-items:center;margin-left:auto;flex-shrink:0}.pdf-zoom button{border:1px solid var(--line);background:white;padding:4px 8px;font-size:11px;min-height:30px}.pdf-zoom button:first-child{border-radius:4px 0 0 4px}.pdf-zoom button:last-child{border-radius:0 4px 4px 0}#pdf-view{width:calc(100% * var(--pdf-zoom,1))}.pdf-page figcaption{overflow-wrap:anywhere}.view-note{font-size:11px;color:var(--muted);padding:0 0 12px}
+.auxiliary{padding:28px 30px;max-width:1300px;margin:auto}.auxiliary h2{margin:20px 0}.auxiliary p,.auxiliary li{font-size:13px;line-height:1.8;overflow-wrap:anywhere}.auxiliary details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.auxiliary summary{cursor:pointer;color:var(--accent);font-size:13px}.evidence-section{border-bottom:1px solid var(--line);padding:25px 0;scroll-margin-top:15px}.evidence-section h3{font-size:16px}.evidence-section .filename{color:var(--muted);font-size:12px;margin:6px 0 10px;overflow-wrap:anywhere}.evidence-text{white-space:pre-wrap;margin:12px 0}.evidence-section img{display:block;max-height:68vh;object-fit:contain;object-position:left top}.evidence-section .image-link{display:block;margin-top:15px}.dialog-close{float:right;border:1px solid var(--line);border-radius:4px;background:white;padding:5px 12px}.aux-title{position:sticky;top:0;background:white;padding:0 0 12px;border-bottom:1px solid var(--line);z-index:1}.aux-title h2{margin:0}
+.js body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.topbar,.modebar,.footer,.mobile-switch{flex-shrink:0}.js .workspace{flex:1;min-height:0}.js .review-pane,.js .detail-pane,.js .document-pane{display:flex;flex-direction:column;min-height:0}.js .issue-list{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto}.js .group-items{display:none}.js .issue-group.is-open{display:flex;flex-direction:column;flex:1;min-height:125px}.js .issue-group.is-open .group-items{display:block;flex:1;overflow:auto;min-height:0;overscroll-behavior:contain}.group-toggle,.review-controls,.review-heading,.pane-heading,.document-heading,.document-toolbar,.selection-bar,.list-note{flex-shrink:0}.js .details-scroll,.js .document-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}.js .detail-card{display:none}.js .detail-card.is-active{display:block}.js .auxiliary{display:none;position:fixed;inset:5vh max(20px,calc((100vw - 1000px)/2));z-index:10;background:white;border:1px solid #ccd7e6;box-shadow:0 20px 0 100vmax #18263f66;overflow:auto;overscroll-behavior:contain;margin:0;max-width:none;border-radius:8px;padding:22px 28px}.js .auxiliary.is-open{display:block}.js .evidence-section{display:none}.js .evidence-section.is-active,.js .scope-content .evidence-section{display:block}noscript{display:block;padding:12px 24px;background:#fff5d9}
+@media(min-width:1500px){.details-scroll{padding:22px 26px 35px}.pane-heading{padding-inline:26px}.review-controls{padding-inline:20px}.issue-list{padding-inline:20px}.review-heading{padding-inline:22px}.document-pane{padding-inline:22px}}
+@media(max-width:1100px){.workspace{grid-template-columns:220px minmax(305px,1fr) minmax(360px,1.2fr)}.details-scroll,.pane-heading{padding-inline:17px}.document-pane{padding-inline:13px}.detail-title{font-size:20px}.modebar{gap:10px}.statusbar{font-size:10px}.source-links{width:100%;justify-content:flex-end}.mode-tabs{gap:15px}}
+@media(max-width:900px){.topbar{padding:10px 14px;gap:12px;min-height:59px}.brand h1{font-size:19px}.report-identity{padding-left:12px}.report-kind{display:none}.report-title{font-size:11px}.scope-button{font-size:11px;padding:6px 8px}.modebar{padding:0 14px;gap:8px;flex-wrap:wrap}.mode-tabs{gap:14px;min-height:46px}.mode-tabs button{font-size:12px}.mode-tabs small{font-size:11px;margin-left:4px}.statusbar{display:none}.coverage-warning{margin:0 0 7px}.mobile-switch{display:flex;background:white;border-bottom:1px solid var(--line)}.mobile-switch button{flex:1;border:0;background:white;padding:10px 5px;font-size:12px;border-bottom:2px solid transparent;color:var(--muted)}.mobile-switch button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}.workspace{display:block}.js .review-pane,.js .detail-pane,.js .document-pane{height:100%;width:100%}.js body:not([data-mobile-view="review"]) .review-pane,.js body:not([data-mobile-view="detail"]) .detail-pane,.js body:not([data-mobile-view="document"]) .document-pane{display:none}.js .issue-list{display:block;overflow:auto}.js .issue-group.is-open{display:block;min-height:0}.js .issue-group.is-open .group-items{overflow:visible}.details-scroll{padding:18px 22px 35px}.document-pane{padding:0 14px 16px}.paper{padding:24px 26px}.source-block{padding-left:13px}.paragraph-label{left:-19px;font-size:8px;width:28px;overflow:hidden}.source-text{font-size:14px}.document-toolbar .source-links{width:auto}.js .auxiliary{inset:10px;padding:18px}.footer{padding:6px 14px;font-size:9px}.paper-header{display:block}.paper-header h2{font-size:19px}.paper-header p{margin-top:4px}.selection-bar{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.js body{height:auto;display:block;overflow:visible}.workspace{display:block}.js .details-scroll,.js .document-scroll,.js .issue-list,.js .group-items{overflow:visible;max-height:none}.js .detail-card,.js .issue-group,.js .group-items{display:block!important}.review-controls,.modebar,.pane-heading,.mobile-switch,.scope-button,.locate-button,.selection-bar,.group-toggle,.review-pane{display:none!important}.js .document-pane,.js .detail-pane{display:block!important;height:auto}.paper{box-shadow:none;border:0}.source-block{break-inside:avoid}.js .auxiliary{position:static;display:block;box-shadow:none;border:0}.js .evidence-section{display:block}}
+</style>
+</head>
+<body data-mobile-view="review">
+<header class="topbar"><div class="brand"><h1>底稿审核</h1></div><div class="report-identity"><span class="report-kind">报告与底稿核验</span><span class="report-title" title="<!--TITLE-->"><!--TITLE--></span></div><button class="scope-button" id="open-scope" type="button">审核概况</button></header>
+<div class="modebar"><nav class="mode-tabs" aria-label="审核记录"><button type="button" data-mode="review" aria-pressed="true">待处理<small><!--REVIEW_COUNT--></small></button><button type="button" data-mode="supported" aria-pressed="false">已有支持<small><!--SUPPORTED_COUNT--></small></button><button type="button" data-mode="unfinished" aria-pressed="false" <!--UNFINISHED_HIDDEN-->>尚未审核<small><!--UNFINISHED_COUNT--></small></button></nav><button type="button" class="coverage-warning" id="coverage-warning" <!--PARTIAL_HIDDEN-->><!--COVERAGE_NOTICE--></button><span class="statusbar"><!--STATUS--></span></div>
+<div class="mobile-switch" aria-label="切换工作区"><button type="button" data-mobile="review" aria-pressed="true">问题清单</button><button type="button" data-mobile="detail" aria-pressed="false">问题详情</button><button type="button" data-mobile="document" aria-pressed="false">报告原文</button></div>
+<noscript>当前浏览器未启用脚本。仍可阅读原文、审核意见和证据，但点击联动高亮不可用。</noscript>
+<main class="workspace">
+<aside class="review-pane" aria-label="问题清单"><div class="review-controls"><label class="sr-only" for="review-search">搜索审核意见</label><input id="review-search" class="search" type="search" placeholder="搜索本栏问题或原文" autocomplete="off"></div><div class="review-heading"><h2 id="list-heading">问题清单</h2><span id="list-count"></span></div><div class="issue-list" id="issues"><!--ITEMS--><p class="empty-state" id="list-empty" hidden></p></div><p class="list-note" id="list-note">每条记录只归入一类；同时存在的材料提醒在详情中展示。</p></aside>
+<section class="detail-pane" aria-label="问题详情"><header class="pane-heading"><h2>问题详情</h2><div class="entry-navigation"><button type="button" id="previous-entry">上一项</button><span id="entry-count"></span><button type="button" id="next-entry">下一项</button></div></header><div class="details-scroll" id="details-scroll"><!--DETAILS--><p class="empty-state" id="detail-empty" hidden>选择一条记录，查看原文、判断依据与底稿。</p></div></section>
+<section class="document-pane" aria-label="报告原文">
+<h2 class="document-heading">报告原文</h2><div class="document-toolbar"><div class="segmented" aria-label="原文视图"><button type="button" data-view="pdf" aria-pressed="true">原版页面</button><button type="button" data-view="text" aria-pressed="false">文字补充</button></div><div class="pdf-zoom" id="pdf-zoom"><button type="button" data-zoom="out" aria-label="缩小页面">−</button><button type="button" data-zoom="fit">适宽</button><button type="button" data-zoom="in" aria-label="放大页面">＋</button></div><div class="source-links"><!--SOURCE_LINKS--></div></div>
+<div class="selection-bar" id="selection-bar" hidden><p id="location-status" role="status" aria-live="polite"></p><div class="target-controls"><button type="button" id="previous-target" aria-label="上一处原文">‹</button><span id="target-count"></span><button type="button" id="next-target" aria-label="下一处原文">›</button></div></div>
+<div class="document-scroll" id="document-scroll"><article class="paper" id="text-view" hidden><header class="paper-header"><h2>文字补充</h2><p>仅用于文字核对 · 原始排版请看原版页面</p></header><!--DOCUMENT--></article><div id="pdf-view"><!--PDF--></div></div>
+</section>
+</main>
+<footer class="footer"><span>机器审核意见 · 最终判断由人工确认</span><span><!--COUNT--> 条审核记录 · 模板 v2.1</span></footer>
+<section class="auxiliary scope-content" id="scope-panel" aria-labelledby="scope-title"><header class="aux-title"><button type="button" class="dialog-close" data-close>关闭</button><h2 id="scope-title">审核概况与未完成范围</h2></header><!--SUMMARY--></section>
+<section class="auxiliary" id="evidence-panel" aria-labelledby="evidence-title"><header class="aux-title"><button type="button" class="dialog-close" data-close>关闭</button><h2 id="evidence-title">对应证据</h2></header><div id="evidence"><!--EVIDENCE--></div></section>
+<script id="review-data" type="application/json"><!--DATA--></script>
+<script id="review-script">
+'use strict';
+(() => {
+  const entries = JSON.parse(document.getElementById('review-data').textContent);
+  const byKey = new Map(entries.map(entry => [entry.key, entry]));
+  const source = new Map(Array.from(document.querySelectorAll('.source-block')).map(node => [node.id, Array.from(node.querySelector('.source-text').textContent)]));
+  const get = id => document.getElementById(id);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = null, targetIndex = 0, activeMode = 'review', activeGroup = 'missing', openPanel = null, returnFocus = null, zoom = 1;
+  document.documentElement.classList.add('js');
+  function mobile(view) {
+    document.body.dataset.mobileView = view;
+    document.querySelectorAll('[data-mobile]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mobile === view)));
+  }
+  function documentView(view) {
+    get('text-view').hidden = view !== 'text'; get('pdf-view').hidden = view !== 'pdf';
+    document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    get('pdf-zoom').hidden = view !== 'pdf';
+  }
+  function clearMarks() {
+    document.querySelectorAll('.source-block.is-current').forEach(node => {
+      node.querySelector('.source-text').textContent = source.get(node.id).join('');
+      node.classList.remove('is-current', 'is-region-only');
+    });
+    document.querySelectorAll('.pdf-highlight').forEach(mark => mark.remove());
+    get('selection-bar').hidden = true;
+  }
+  function markTargets(targets) {
+    targets.forEach((target, index) => (target.pdf_rects || []).forEach(rect => {
+      const sheet = get(rect.node); if (!sheet) return;
+      const mark = document.createElement('mark'); mark.className = 'pdf-highlight' + (target.start === null ? ' region-mark' : '');
+      mark.dataset.target = index; mark.setAttribute('aria-label', target.quote || '对应段落');
+      Object.assign(mark.style, {left: rect.x + '%', top: rect.y + '%', width: rect.width + '%', height: rect.height + '%'});
+      sheet.append(mark);
+    }));
+    const groups = new Map();
+    targets.forEach(target => { if (!groups.has(target.node)) groups.set(target.node, []); groups.get(target.node).push(target); });
+    groups.forEach((spans, nodeId) => {
+      const node = get(nodeId), chars = source.get(nodeId);
+      if (!node || !chars) return;
+      const ranges = spans.filter(span => span.start !== null && chars.slice(span.start, span.end).join('') === span.quote).sort((a, b) => a.start - b.start);
+      node.classList.add('is-current');
+      if (!ranges.length) { node.classList.add('is-region-only'); return; }
+      const merged = [];
+      ranges.forEach(range => {
+        const last = merged[merged.length - 1];
+        if (last && range.start <= last.end) last.end = Math.max(last.end, range.end);
+        else merged.push({start: range.start, end: range.end});
+      });
+      const text = node.querySelector('.source-text'); text.replaceChildren(); let cursor = 0;
+      merged.forEach(range => {
+        text.append(document.createTextNode(chars.slice(cursor, range.start).join('')));
+        const mark = document.createElement('mark'); mark.className = 'selected-quote'; mark.dataset.start = range.start; mark.dataset.end = range.end; mark.textContent = chars.slice(range.start, range.end).join(''); text.append(mark); cursor = range.end;
+      });
+      text.append(document.createTextNode(chars.slice(cursor).join('')));
+    });
+  }
+  function locate() {
+    if (!current || !current.targets.length) { get('selection-bar').hidden = true; return; }
+    const target = current.targets[targetIndex]; get('selection-bar').hidden = false;
+    get('target-count').textContent = `${targetIndex + 1} / ${current.targets.length}`;
+    get('previous-target').disabled = current.targets.length < 2; get('next-target').disabled = current.targets.length < 2;
+    if (!get('pdf-view').hidden) {
+      const mark = document.querySelector(`.pdf-highlight[data-target="${targetIndex}"]`);
+      get('location-status').textContent = mark ? `原版第${target.pdf_rects[0].page}页 · ${target.start === null ? '对应段落已框出' : '对应原文已高亮并加下划线'}` : '此处未能在 PDF 中唯一定位，未绘制标记；可切换“文字补充”核对。';
+      if (mark) { mark.scrollIntoView({block: 'center', inline: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth'}); mark.closest('.pdf-sheet').focus({preventScroll: true}); }
+      return;
+    }
+    get('location-status').textContent = target.label + ' · ' + (target.start === null ? '段落 / 单元格定位，未作字词高亮。' : '文字补充中的逐字定位。');
+    const node = get(target.node);
+    if (node) {
+      const marked = target.start !== null && Array.from(node.querySelectorAll('mark')).find(mark => Number(mark.dataset.start) <= target.start && Number(mark.dataset.end) >= target.end);
+      (marked || node).scrollIntoView({block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth'}); node.focus({preventScroll: true});
+    }
+  }
+  function choose(key, shouldLocate = true) {
+    const entry = byKey.get(key); if (!entry) return;
+    current = entry; targetIndex = 0; clearMarks();
+    document.querySelectorAll('.review-item').forEach(node => { const selected = node.dataset.select === key; node.classList.toggle('is-selected', selected); if (selected) node.setAttribute('aria-current', 'true'); else node.removeAttribute('aria-current'); });
+    document.querySelectorAll('[data-detail]').forEach(node => node.classList.toggle('is-active', node.dataset.detail === key));
+    get('detail-empty').hidden = true; get('details-scroll').scrollTop = 0;
+    markTargets(entry.targets); if (shouldLocate) locate(); updateNavigation();
+  }
+  function modeOf(entry) { return ['supported', 'unfinished'].includes(entry.category) ? entry.category : 'review'; }
+  function visibleEntries() { return entries.filter(entry => entry.category === activeGroup && entry.search.toLocaleLowerCase().includes(get('review-search').value.trim().toLocaleLowerCase())); }
+  function updateNavigation() {
+    const shown = visibleEntries(), index = current ? shown.findIndex(e => e.key === current.key) : -1;
+    get('entry-count').textContent = index < 0 ? '' : `${index + 1} / ${shown.length}`;
+    get('previous-entry').disabled = index <= 0;
+    get('next-entry').disabled = index < 0 || index >= shown.length - 1;
+  }
+  function filterList() {
+    const query = get('review-search').value.trim().toLocaleLowerCase();
+    const matching = entries.filter(entry => modeOf(entry) === activeMode && entry.search.toLocaleLowerCase().includes(query));
+    const groups = Array.from(document.querySelectorAll('[data-group]'));
+    if (query && !matching.some(entry => entry.category === activeGroup)) {
+      activeGroup = groups.find(group => matching.some(entry => entry.category === group.dataset.group))?.dataset.group || activeGroup;
+    }
+    groups.forEach(group => {
+      const key = group.dataset.group, mode = ['supported', 'unfinished'].includes(key) ? key : 'review';
+      const count = matching.filter(entry => entry.category === key).length;
+      group.hidden = mode !== activeMode || (!entries.some(entry => entry.category === key) && key !== activeGroup);
+      group.classList.toggle('is-open', key === activeGroup);
+      const toggle = group.querySelector('[data-group-toggle]');
+      toggle.setAttribute('aria-expanded', String(key === activeGroup)); toggle.querySelector('small').textContent = count;
+      group.querySelector('.group-empty').hidden = count > 0;
+    });
+    document.querySelectorAll('.review-item').forEach(node => { node.hidden = !matching.some(entry => entry.key === node.dataset.select); });
+    document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === activeMode)));
+    get('list-heading').textContent = {review: '问题清单', supported: '已有支持的记录', unfinished: '尚未完成的记录'}[activeMode];
+    get('list-count').textContent = `${matching.length} 条`;
+    get('list-empty').hidden = matching.length > 0;
+    get('list-empty').textContent = query ? '没有匹配记录。可以清空搜索，或切换上方记录入口。' : activeMode === 'review' ? '本轮未记录待处理事项；完整覆盖情况请查看审核概况。' : '本栏暂无记录。';
+    get('list-note').textContent = activeMode === 'review' ? '每条记录只归入一类；同时存在的材料提醒在详情中展示。' : activeMode === 'supported' ? '底稿支持这些表述，且未记录材料规范问题。' : '这些记录尚未完成核查，不能当作已支持或缺少底稿。';
+    const shown = visibleEntries();
+    if (!current || !shown.some(entry => entry.key === current.key)) {
+      if (shown.length) choose(shown[0].key);
+      else {
+        current = null; clearMarks();
+        document.querySelectorAll('.review-item').forEach(node => { node.classList.remove('is-selected'); node.removeAttribute('aria-current'); });
+        document.querySelectorAll('[data-detail]').forEach(node => node.classList.remove('is-active')); get('detail-empty').hidden = false;
+      }
+    }
+    updateNavigation();
+  }
+  function showEntry(key, reveal = 'detail') {
+    const entry = byKey.get(key); if (!entry) return;
+    activeMode = modeOf(entry); activeGroup = entry.category;
+    if (!entry.search.toLocaleLowerCase().includes(get('review-search').value.trim().toLocaleLowerCase())) get('review-search').value = '';
+    filterList(); choose(key); mobile(reveal);
+  }
+  function closePanel() {
+    if (!openPanel) return;
+    openPanel.classList.remove('is-open'); openPanel.removeAttribute('role'); openPanel.removeAttribute('aria-modal'); openPanel = null;
+    document.querySelectorAll('body > :not(.auxiliary):not(script)').forEach(node => node.inert = false);
+    if (returnFocus) returnFocus.focus({preventScroll: true});
+  }
+  function panel(id, trigger) {
+    closePanel(); returnFocus = trigger; openPanel = get(id); openPanel.classList.add('is-open'); openPanel.setAttribute('role', 'dialog'); openPanel.setAttribute('aria-modal', 'true'); openPanel.scrollTop = 0; openPanel.querySelector('[data-close]').focus();
+    document.querySelectorAll('body > :not(.auxiliary):not(script)').forEach(node => node.inert = true);
+  }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button,a'); if (!button) return;
+    if (button.dataset.select) { event.preventDefault(); showEntry(button.dataset.select); }
+    if (button.dataset.locate) { event.preventDefault(); showEntry(button.dataset.locate, 'document'); }
+    if (button.dataset.mode) {
+      activeMode = button.dataset.mode; get('review-search').value = '';
+      activeGroup = activeMode === 'review' ? (['missing','issues','forecast','uncertain','material'].find(key => entries.some(e => e.category === key)) || 'missing') : activeMode;
+      filterList(); mobile('review');
+    }
+    if (button.dataset.groupToggle) { activeGroup = button.dataset.groupToggle; filterList(); }
+    if (button.dataset.view) { documentView(button.dataset.view); if (current) locate(); }
+    if (button.dataset.zoom) {
+      zoom = button.dataset.zoom === 'fit' ? 1 : Math.min(2.5, Math.max(1, zoom + (button.dataset.zoom === 'in' ? .25 : -.25)));
+      get('pdf-view').style.setProperty('--pdf-zoom', zoom);
+      document.querySelector('[data-zoom=fit]').textContent = zoom === 1 ? '适宽' : Math.round(zoom * 100) + '%';
+      if (current && current.targets.length) locate();
+    }
+    if (button.dataset.mobile) mobile(button.dataset.mobile);
+    if (button.dataset.evidence) { event.preventDefault(); document.querySelectorAll('.evidence-section').forEach(node => node.classList.toggle('is-active', node.id === button.dataset.evidence)); panel('evidence-panel', button); }
+    if (button.hasAttribute('data-close')) closePanel();
+  });
+  get('open-scope').addEventListener('click', event => panel('scope-panel', event.currentTarget));
+  get('coverage-warning').addEventListener('click', event => panel('scope-panel', event.currentTarget));
+  get('review-search').addEventListener('input', filterList);
+  for (const [id, step] of [['previous-entry', -1], ['next-entry', 1]]) get(id).addEventListener('click', () => {
+    const shown = visibleEntries(), index = shown.findIndex(entry => current && entry.key === current.key);
+    if (index >= 0 && shown[index + step]) {
+      choose(shown[index + step].key);
+      document.querySelector(`.review-item[data-select="${current.key}"]`).scrollIntoView({block: 'nearest'});
+    }
+  });
+  get('previous-target').addEventListener('click', () => { if (current) { targetIndex = (targetIndex + current.targets.length - 1) % current.targets.length; locate(); } });
+  get('next-target').addEventListener('click', () => { if (current) { targetIndex = (targetIndex + 1) % current.targets.length; locate(); } });
+  document.addEventListener('keydown', event => {
+    if (!openPanel) return;
+    if (event.key === 'Escape') { event.preventDefault(); closePanel(); }
+    else if (event.key === 'Tab') {
+      const focusable = Array.from(openPanel.querySelectorAll('button,a[href],summary,input')).filter(node => node.getClientRects().length && !node.disabled);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  if (!document.querySelector('.pdf-sheet')) { documentView('text'); get('text-view').querySelector('.paper-header p').textContent = '未提供可显示的 PDF 原页；当前仅提供文字补充。'; }
+  activeGroup = ['missing','issues','forecast','uncertain','material'].find(key => entries.some(e => e.category === key)) || 'missing';
+  filterList();
+})();
+</script>
+</body>
+</html>
